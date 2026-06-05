@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Naeem! | Limitless Horizon</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Syne:wght@700;800&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Core Reset & Theme Variables */
+        :root {
+            --red-glow: #ff0033;
+            --red-deep: #b30022;
+            --red-bright: #ff3355;
+            --black-solid: #050505;
+            --black-translucent: rgba(5, 5, 5, 0.65);
+            --white-solid: #ffffff;
+            --white-translucent: rgba(255, 255, 255, 0.7);
+            --glow-shadow: 0 0 20px rgba(255, 0, 51, 0.4);
+            --neon-border: 1px solid rgba(255, 0, 51, 0.3);
+            --glass-bg: rgba(10, 10, 10, 0.75);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Outfit', sans-serif;
+            color: var(--white-solid);
+            background: transparent;
+        }
+        /* Ambient Environment Overlay Wrapper */
+        #environment-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1c0508 0%, #070102 50%, #000000 100%);
+            z-index: -2;
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            opacity: 1; /* Can be toggled to transparent */
+        }
+        /* Particle Canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: auto;
+        }
+        /* Scrollable container for elements */
+        #app-container {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            perspective: 1000px;
+            scroll-behavior: smooth;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.5s cubic-bezier(0.25, 1, 0.5, 1), transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        #app-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Customized Scrollbar */
+        #app-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        #app-container::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        #app-container::-webkit-scrollbar-thumb {
+            background: var(--red-deep);
+            border-radius: 4px;
+            border: 2px solid var(--black-solid);
+        }
+        #app-container::-webkit-scrollbar-thumb:hover {
+            background: var(--red-bright);
+        }
+        /* Cinematic Intro Screen */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), visibility 1.2s;
+        }
+        #intro-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .intro-box {
+            text-align: center;
+            padding: 3rem;
+            border-radius: 20px;
+            background: rgba(10, 10, 10, 0.85);
+            border: 1px solid rgba(255, 0, 51, 0.15);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 0, 51, 0.05);
+            backdrop-filter: blur(20px);
+            max-width: 500px;
+            width: 90%;
+            transform: scale(0.9);
+            animation: pulseIntroBox 4s infinite ease-in-out;
+        }
+        @keyframes pulseIntroBox {
+            0%, 100% { border-color: rgba(255, 0, 51, 0.15); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 0, 51, 0.05); }
+            50% { border-color: rgba(255, 0, 51, 0.4); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 45px rgba(255, 0, 51, 0.2); }
+        }
+        .intro-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 30%, #ff6688 70%, #ff0033 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .intro-desc {
+            font-weight: 300;
+            color: var(--white-translucent);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+        .intro-btn {
+            background: transparent;
+            border: 2px solid var(--red-glow);
+            color: var(--white-solid);
+            padding: 1rem 2.5rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 0 15px rgba(255, 0, 51, 0.2);
+        }
+        .intro-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transition: all 0.6s ease;
+        }
+        .intro-btn:hover::before {
+            left: 100%;
+        }
+        .intro-btn:hover {
+            background: var(--red-glow);
+            box-shadow: 0 0 30px var(--red-glow);
+            transform: scale(1.05);
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+        }
+        /* Controls Panel */
+        .controls-overlay {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            display: flex;
+            gap: 0.75rem;
+            z-index: 100;
+        }
+        .ctrl-btn {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--white-solid);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        .ctrl-btn:hover {
+            border-color: var(--red-glow);
+            color: var(--red-bright);
+            box-shadow: 0 0 15px rgba(255, 0, 51, 0.3);
+            transform: scale(1.1);
+        }
+        .ctrl-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        /* Branding / Header Section */
+        .header-section {
+            text-align: center;
+            margin-top: 4rem;
+            margin-bottom: 3.5rem;
+            max-width: 900px;
+            position: relative;
+        }
+        .decorative-crown {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.5rem;
+            color: var(--red-glow);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(255, 0, 51, 0.6);
+            animation: floatUpSlow 3s infinite ease-in-out;
+        }
+        @keyframes floatUpSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .main-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        .title-top {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 6px;
+            color: var(--white-translucent);
+            margin-bottom: 0.5rem;
+        }
+        .title-name {
+            display: block;
+            font-size: 6.5rem;
+            color: var(--white-solid);
+            letter-spacing: -1px;
+            text-shadow: 
+                0px 3px 0px #b30022,
+                0px 6px 0px #800018,
+                0px 9px 0px #4d000e,
+                0px 12px 20px rgba(0,0,0,0.8),
+                0px 0px 30px rgba(255, 0, 51, 0.5);
+            transition: text-shadow 0.1s ease;
+        }
+        .title-name:hover {
+            color: var(--red-bright);
+        }
+        .sub-tagline {
+            font-size: 1.15rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: var(--white-translucent);
+            max-width: 600px;
+            margin: 1.5rem auto 0 auto;
+            border-bottom: 1px solid rgba(255, 0, 51, 0.2);
+            padding-bottom: 1.5rem;
+        }
+        /* 3D Tilt Cards Container */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 340px);
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+            max-width: 1200px;
+            justify-content: center;
+        }
+        /* Interactive 3D Card */
+        .tilt-card {
+            background: var(--glass-bg);
+            border-radius: 20px;
+            border: var(--neon-border);
+            padding: 2.5rem 2rem;
+            height: 420px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            transform-style: preserve-3d;
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: opacity 0.8s ease, transform 0.8s ease, border-color 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+        }
+        .tilt-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .tilt-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent 60%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .tilt-card:hover {
+            border-color: rgba(255, 0, 51, 0.75);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 0, 51, 0.25);
+            transform: translateY(-14px) rotateX(4deg) rotateY(4deg);
+            filter: drop-shadow(0 0 25px rgba(255, 0, 51, 0.22));
+        }
+        @keyframes cardFloat {
+            0%, 100% { transform: translateZ(50px) translateY(0); }
+            50% { transform: translateZ(50px) translateY(-8px); }
+        }
+        .card-content-inner {
+            transform: translateZ(50px);
+            animation: cardFloat 10s ease-in-out infinite;
+        }
+        .card-glow-element {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(255, 0, 51, 0.12) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .card-content-inner {
+            transform: translateZ(50px); /* 3D depth */
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            z-index: 2;
+        }
+        .card-badge {
+            background: rgba(255, 0, 51, 0.15);
+            border: 1px solid rgba(255, 0, 51, 0.4);
+            color: var(--red-bright);
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            border-radius: 50px;
+            align-self: flex-start;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 10px rgba(255, 0, 51, 0.1);
+        }
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.5px;
+            color: var(--white-solid);
+        }
+        .card-title span {
+            color: var(--red-glow);
+        }
+        .card-text {
+            font-weight: 300;
+            line-height: 1.7;
+            font-size: 0.98rem;
+            color: var(--white-translucent);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--red-glow);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: auto;
+        }
+        .card-arrow {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 0, 51, 0.3);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .tilt-card:hover .card-arrow {
+            background: var(--red-glow);
+            color: var(--white-solid);
+            transform: translateX(5px);
+            box-shadow: 0 0 10px rgba(255, 0, 51, 0.5);
+            border-color: var(--red-glow);
+        }
+        /* Interactive Quote Module */
+        .quote-container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(5, 5, 5, 0.8);
+            border: 1px dashed rgba(255, 0, 51, 0.3);
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+            margin-bottom: 4rem;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .quote-icon {
+            font-size: 3rem;
+            color: rgba(255, 0, 51, 0.25);
+            line-height: 1;
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            font-family: serif;
+        }
+        .quote-text {
+            font-size: 1.35rem;
+            font-style: italic;
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            min-height: 80px;
+            color: var(--white-solid);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .quote-btn-sparkle {
+            background: linear-gradient(135deg, var(--red-deep) 0%, var(--red-glow) 100%);
+            color: var(--white-solid);
+            border: none;
+            padding: 0.9rem 2.2rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 0 15px rgba(255, 0, 51, 0.3);
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .quote-btn-sparkle:hover {
+            box-shadow: 0 0 30px rgba(255, 0, 51, 0.7);
+            transform: scale(1.05);
+            letter-spacing: 2px;
+        }
+        /* Action Buttons Area */
+        .interactive-dock {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .action-pill {
+            background: rgba(10, 10, 10, 0.85);
+            border: 1px solid rgba(255, 0, 51, 0.25);
+            color: var(--white-solid);
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+        .action-pill:hover {
+            border-color: var(--red-glow);
+            box-shadow: 0 0 20px rgba(255, 0, 51, 0.4);
+            background: var(--red-glow);
+            transform: translateY(-3px);
+        }
+        .action-pill svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+        /* Footnotes / Custom Footer */
+        .birthday-footer {
+            font-size: 0.8rem;
+            color: var(--white-translucent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 80%;
+            max-width: 600px;
+            padding-top: 2rem;
+            margin-top: auto;
+            margin-bottom: 2rem;
+        }
+        .birthday-footer span {
+            color: var(--red-bright);
+            font-weight: 600;
+        }
+        /* Media Queries for Responsive Layouts */
+        @media (max-width: 1180px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 340px);
+            }
+        }
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3.5rem;
+            }
+            .title-name {
+                font-size: 5rem;
+            }
+            .cards-grid {
+                grid-template-columns: 100%;
+                width: 100%;
+                max-width: 420px;
+                gap: 1.5rem;
+            }
+            .tilt-card {
+                height: 380px;
+                padding: 2rem 1.5rem;
+            }
+            .quote-container {
+                padding: 2rem 1.5rem;
+            }
+            .quote-text {
+                font-size: 1.15rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2.8rem;
+            }
+            .title-name {
+                font-size: 3.8rem;
+            }
+            .title-top {
+                font-size: 1.2rem;
+                letter-spacing: 4px;
+            }
+            .sub-tagline {
+                font-size: 0.95rem;
+            }
+            .intro-box {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient Dark Environment Background (Togglable) -->
+    <div id="environment-bg"></div>
+    <!-- Active Particle / Confetti Canvas -->
+    <canvas id="particle-canvas"></canvas>
+    <!-- Top Corner Controls Panel -->
+    <div class="controls-overlay">
+        <!-- Sound System Mute/Unmute -->
+        <button id="sound-btn" class="ctrl-btn" title="Toggle Happy Birthday Chimes">
+            <svg viewBox="0 0 24 24">
+                <!-- Sound Off Icon initially -->
+                <path id="sound-svg-path" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-11 7.77H7l5-5v12l-5-5H3V11z"/>
+            </svg>
+        </button>
+        <!-- Overlay Transparent Toggle -->
+        <button id="transparency-btn" class="ctrl-btn" title="Toggle Transparent / Studio Background">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+        </button>
+    </div>
+    <!-- Cinematic Intro Screen overlay -->
+    <div id="intro-overlay">
+        <div class="intro-box">
+            <div class="decorative-crown">⚜</div>
+            <h2 class="intro-title">An Ignition for Naeem</h2>
+            <p class="intro-desc">
+                Happy Birthday, Naeem. In honor of your special day, I have crafted a kinetic experience. Turn on your sound and hit the button below to ignite the celebration.
+            </p>
+            <button id="start-btn" class="intro-btn">Reveal Wish</button>
+        </div>
+    </div>
+    <!-- Main Scrollable App Content -->
+    <div id="app-container">
+        
+        <!-- Header Unit -->
+        <header class="header-section">
+            <div class="decorative-crown">⚜</div>
+            <h1 class="main-title" id="main-header-text">
+                <span class="title-top">LEGENDARY BORN</span>
+                <span class="title-name" id="3d-name-target">NAEEM</span>
+            </h1>
+            <p class="sub-tagline">
+                Wishing you a monumental year filled with unmatched drive, absolute clarity, and soaring victories.
+            </p>
+        </header>
+        <!-- 3D Tilting Cards Deck -->
+        <section class="cards-grid">
+            
+            <!-- Card 1: Power/Drive -->
+            <article class="tilt-card">
+                <div class="card-glow-element"></div>
+                <div class="card-content-inner">
+                    <span class="card-badge">THE DRIVE</span>
+                    <h2 class="card-title">Ignite the <span>Fire</span></h2>
+                    <p class="card-text">
+                        Naeem, greatness is never born in comfortable environments. It is forged in the sparks of determination and persistence. Every challenge you face is raw material for your ascent. Stand tall and let your drive burn brighter than ever before.
+                    </p>
+                    <div class="card-footer">
+                        <span>Fuel the flames</span>
+                        <div class="card-arrow">➔</div>
+                    </div>
+                </div>
+            </article>
+            <!-- Card 2: Mission/Ambition -->
+            <article class="tilt-card">
+                <div class="card-glow-element"></div>
+                <div class="card-content-inner">
+                    <span class="card-badge">THE MISSION</span>
+                    <h2 class="card-title">Own Your <span>Vision</span></h2>
+                    <p class="card-text">
+                        The future belongs to the minds that refuse to settle. Let this new year of your life be the chapter where you build with absolute focus. Elevate your standard, execute your plans, and let your results echo louder than any words.
+                    </p>
+                    <div class="card-footer">
+                        <span>Ascend further</span>
+                        <div class="card-arrow">➔</div>
+                    </div>
+                </div>
+            </article>
+            <!-- Card 3: Birthday Celebration -->
+            <article class="tilt-card">
+                <div class="card-glow-element"></div>
+                <div class="card-content-inner">
+                    <span class="card-badge">THE LEGEND</span>
+                    <h2 class="card-title">Happy <span>Birthday</span></h2>
+                    <p class="card-text">
+                        To a remarkable individual, a stellar companion, and a relentless force. May this birthday mark the onset of your most prosperous, healthy, and extraordinary year. Celebrate your progress and keep breaking boundaries.
+                    </p>
+                    <div class="card-footer">
+                        <span>Honor your day</span>
+                        <div class="card-arrow">➔</div>
+                    </div>
+                </div>
+            </article>
+        </section>
+        <!-- Interactive Quote Engine -->
+        <section class="quote-container">
+            <span class="quote-icon">“</span>
+            <p class="quote-text" id="quote-target">
+                Loading an spark of inspiration...
+            </p>
+            <button class="quote-btn-sparkle" id="new-quote-btn">Draw Inspiration</button>
+        </section>
+        <!-- Action Pills & Controls Dock -->
+        <section class="interactive-dock">
+            <button class="action-pill" id="force-confetti-btn">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                Burst Confetti
+            </button>
+            <button class="action-pill" id="spark-wave-btn">
+                <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                Quantum Shockwave
+            </button>
+        </section>
+        <!-- Mini-Game: Spark Catcher -->
+        <section id="mini-game" class="quote-container" style="margin-top:2rem;">
+            <h3 style="margin-bottom:0.5rem;">Spark Catcher</h3>
+            <p style="margin-bottom:0.75rem;color:var(--white-translucent);font-size:0.95rem;">Catch as many sparkles as you can! Click the glowing sparks before they fade.</p>
+            <div style="display:flex;gap:1rem;align-items:center;justify-content:center;margin-bottom:0.5rem;">
+                <div id="game-score" style="min-width:110px;text-align:center;font-weight:700;">Score: 0</div>
+                <div id="game-timer" style="min-width:110px;text-align:center;">Time: 30s</div>
+                <button id="game-start-btn" class="quote-btn-sparkle">Start Game</button>
+            </div>
+            <div id="game-arena" style="position:relative;height:140px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));overflow:hidden;box-shadow:inset 0 2px 8px rgba(0,0,0,0.6);">
+                <!-- Targets spawn here -->
+            </div>
+        </section>
+        <!-- Bottom Page Branding -->
+        <footer class="birthday-footer">
+            Design Crafted By Kallimullah Especially for <span>Naeem</span> | Happy Birthday
+        </footer>
+    </div>
+    <!-- Interactive Scripting -->
+    <script>
+        /* ---------------------------------------------------- */
+        /* GLOBAL PARAMETERS & INTERACTIVE STATE                */
+        /* ---------------------------------------------------- */
+        const state = {
+            ambientSoundActive: false,
+            transparentMode: false,
+            mouse: { x: null, y: null, targetX: 0, targetY: 0 },
+            canvasWidth: window.innerWidth,
+            canvasHeight: window.innerHeight,
+        };
+        const config = {
+            emberDensity: 40,
+            sparkleDensity: 25,
+            particleSpeedScale: 0.8,
+            confettiBurstCount: 120
+        };
+        // Motivational Quotes Database
+        const motivationalQuotes = [
+            "Naeem, the only limit to the height of your achievements is the reach of your dreams and your willingness to work for them.",
+            "Do not wait for the perfect moment. Take the moment and make it perfect. This year is yours to conquer.",
+            "Strength does not come from what you can do. It comes from overcoming the things you once thought you couldn't.",
+            "Your passion is your superpower. Unleash it, direct it, and watch the walls crumble in your path, Naeem.",
+            "Great minds have purposes, others have wishes. Stand tall, define your purpose, and dominate your battlefield.",
+            "Success is not final, failure is not fatal: it is the courage to continue that counts. Rise and grind.",
+            "What lies behind us and what lies before us are tiny matters compared to what lies within us, Naeem."
+        ];
+        /* ---------------------------------------------------- */
+        /* PARTICLE ENGINE & PHYSICS (CANVAS)                  */
+        /* ---------------------------------------------------- */
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        
+        let ambientParticles = [];
+        let transientParticles = []; // Confetti, shockwaves, sparkles
+        class Particle {
+            constructor(type) {
+                this.type = type; // 'ember', 'sparkle', 'confetti'
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * state.canvasWidth;
+                this.y = state.canvasHeight + Math.random() * 50;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = -(Math.random() * 1.5 + 0.5);
+                this.alpha = Math.random() * 0.6 + 0.3;
+                this.decay = Math.random() * 0.002 + 0.001;
+                
+                // Color Assignments
+                if (this.type === 'ember') {
+                    // Deep Glowing Red Embers
+                    this.r = 255;
+                    this.g = Math.floor(Math.random() * 40);
+                    this.b = Math.floor(Math.random() * 40);
+                } else if (this.type === 'sparkle') {
+                    // Brilliant Chromatic White Sparkles
+                    this.r = 255;
+                    this.g = 255;
+                    this.b = 255;
+                    this.size = Math.random() * 2 + 0.5;
+                } else if (this.type === 'confetti') {
+                    this.x = Math.random() * state.canvasWidth;
+                    this.y = -20 - Math.random() * 150;
+                    this.size = Math.random() * 8 + 6;
+                    this.speedX = (Math.random() - 0.5) * 4;
+                    this.speedY = Math.random() * 5 + 3;
+                    this.alpha = 1;
+                    // Red, White, or Semi-metallic Black colors
+                    const colorPick = Math.random();
+                    if (colorPick < 0.4) {
+                        this.r = 255; this.g = 0; this.b = 51; // Red
+                    } else if (colorPick < 0.8) {
+                        this.r = 255; this.g = 255; this.b = 255; // White
+                    } else {
+                        this.r = 25; this.g = 25; this.b = 25; // Dark metallic Charcoal
+                    }
+                    this.rotation = Math.random() * 360;
+                    this.rotationSpeed = (Math.random() - 0.5) * 10;
+                    this.wobble = Math.random() * 2;
+                    this.wobbleSpeed = Math.random() * 0.05;
+                }
+            }
+            update() {
+                if (this.type === 'confetti') {
+                    this.y += this.speedY;
+                    this.x += this.speedX + Math.sin(this.y * this.wobbleSpeed) * this.wobble;
+                    this.rotation += this.rotationSpeed;
+                    if (this.y > state.canvasHeight + 20) {
+                        return false; // Kill
+                    }
+                    return true;
+                }
+                // Normal upward movement for Embers and Sparkles
+                this.y += this.speedY * config.particleSpeedScale;
+                this.x += this.speedX * config.particleSpeedScale;
+                // Mouse interaction physics
+                if (state.mouse.x !== null) {
+                    const dx = this.x - state.mouse.x;
+                    const dy = this.y - state.mouse.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    const forceRadius = 150;
+                    if (distance < forceRadius) {
+                        const force = (forceRadius - distance) / forceRadius;
+                        const directionX = dx / distance;
+                        const directionY = dy / distance;
+                        this.x += directionX * force * 5;
+                        this.y += directionY * force * 5;
+                    }
+                }
+                // Boundary checking & recycling
+                if (this.y < -20 || this.x < -20 || this.x > state.canvasWidth + 20) {
+                    this.reset();
+                }
+                return true;
+            }
+            draw() {
+                ctx.save();
+                if (this.type === 'confetti') {
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation * Math.PI / 180);
+                    ctx.fillStyle = `rgba(${this.r}, ${this.g}, ${this.b}, ${this.alpha})`;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = `rgba(${this.r}, ${this.g}, ${this.b}, 0.5)`;
+                    ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size / 2);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${this.r}, ${this.g}, ${this.b}, ${this.alpha})`;
+                    if (this.type === 'ember') {
+                        ctx.shadowBlur = 15;
+                        ctx.shadowColor = 'rgba(255, 0, 51, 0.8)';
+                    } else {
+                        ctx.shadowBlur = 8;
+                        ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+                    }
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+        // Initialize Background Embers & Sparkles
+        function initParticles() {
+            ambientParticles = [];
+            transientParticles = [];
+            for (let i = 0; i < config.emberDensity; i++) {
+                ambientParticles.push(new Particle('ember'));
+            }
+            for (let i = 0; i < config.sparkleDensity; i++) {
+                ambientParticles.push(new Particle('sparkle'));
+            }
+        }
+        function triggerConfettiShower() {
+            for (let i = 0; i < config.confettiBurstCount; i++) {
+                const conf = new Particle('confetti');
+                transientParticles.push(conf);
+            }
+            playChime(440, 'triangle', 0.15);
+            setTimeout(() => playChime(660, 'sine', 0.1), 150);
+            setTimeout(() => playChime(880, 'sine', 0.08), 300);
+        }
+        function triggerShockwave(x, y) {
+            playChime(150, 'sawtooth', 0.25);
+            
+            // Visual Canvas Blast
+            for (let i = 0; i < 40; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 12 + 4;
+                const p = new Particle('ember');
+                p.x = x;
+                p.y = y;
+                p.speedX = Math.cos(angle) * speed;
+                p.speedY = Math.sin(angle) * speed;
+                p.alpha = 1.0;
+                p.size = Math.random() * 3 + 2;
+                transientParticles.push(p);
+            }
+        }
+        // Animation Loop
+        function animate() {
+            // Draw transparent trail clears
+            if (state.transparentMode) {
+                ctx.clearRect(0, 0, state.canvasWidth, state.canvasHeight);
+            } else {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
+                ctx.fillRect(0, 0, state.canvasWidth, state.canvasHeight);
+            }
+            // Draw and Update Ambient Particles
+            ambientParticles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            // Draw, Update, and Filter Out Dead Transient Particles
+            transientParticles = transientParticles.filter(p => {
+                const alive = p.update();
+                if (alive) p.draw();
+                return alive;
+            });
+            // Gentle Name Text Shadow Physics
+            const nameEl = document.getElementById('3d-name-target');
+            if (nameEl && state.mouse.x !== null) {
+                // Calculate cursor displacement from center of title
+                const rect = nameEl.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const dx = (state.mouse.x - centerX) * 0.08;
+                const dy = (state.mouse.y - centerY) * 0.08;
+                
+                nameEl.style.textShadow = `
+                    ${-dx * 0.2}px ${-dy * 0.2 + 3}px 0px #b30022,
+                    ${-dx * 0.4}px ${-dy * 0.4 + 6}px 0px #800018,
+                    ${-dx * 0.6}px ${-dy * 0.6 + 9}px 0px #4d000e,
+                    ${-dx}px ${-dy + 12}px 25px rgba(0, 0, 0, 0.85),
+                    0 0 35px rgba(255, 0, 51, 0.45)
+                `;
+            }
+            requestAnimationFrame(animate);
+        }
+        /* ---------------------------------------------------- */
+        /* AUDIO SYNTHESIS SYSTEM (WEB AUDIO API)              */
+        /* AUDIO SYNTHESIS SYSTEM (HAPPY BIRTHDAY MELODY)      */
+        /* ---------------------------------------------------- */
+        let audioCtx = null;
+        let ambientOscs = [];
+        let ambientGains = [];
+        let activeNotes = [];
+        let playbackTimeout = null;
+        
+        const noteFreqs = {
+            "C4": 261.63, "D4": 293.66, "E4": 329.63, "F4": 349.23,
+            "G4": 392.00, "A4": 440.00, "Bb4": 466.16, "C5": 523.25,
+            "D5": 587.33, "E5": 659.25, "F5": 698.46,
+            "A2": 110.00, "C3": 130.81,
+            "Bb2": 116.54, "D3": 146.83, "F3": 174.61, "F2": 87.31, 
+            "A3": 220.00, "C2": 65.41, "G2": 98.00, "G3": 196.00,
+            "D2": 73.42, "F#3": 185.00
+        };
+        // Full Happy Birthday melody loop (Key of F Major)
+        const melody = [
+            { note: "C4", beat: 0.0, dur: 0.35 },
+            { note: "C4", beat: 0.5, dur: 0.15 },
+            { note: "D4", beat: 1.0, dur: 0.8 },
+            { note: "C4", beat: 2.0, dur: 0.8 },
+            { note: "F4", beat: 3.0, dur: 0.8 },
+            { note: "E4", beat: 4.0, dur: 1.6 },
+            
+            { note: "C4", beat: 6.0, dur: 0.35 },
+            { note: "C4", beat: 6.5, dur: 0.15 },
+            { note: "D4", beat: 7.0, dur: 0.8 },
+            { note: "C4", beat: 8.0, dur: 0.8 },
+            { note: "G4", beat: 9.0, dur: 0.8 },
+            { note: "F4", beat: 10.0, dur: 1.6 },
+            
+            { note: "C4", beat: 12.0, dur: 0.35 },
+            { note: "C4", beat: 12.5, dur: 0.15 },
+            { note: "C5", beat: 13.0, dur: 0.8 },
+            { note: "A4", beat: 14.0, dur: 0.8 },
+            { note: "F4", beat: 15.0, dur: 0.8 },
+            { note: "E4", beat: 16.0, dur: 0.8 },
+            { note: "D4", beat: 17.0, dur: 1.6 },
+            
+            { note: "Bb4", beat: 19.0, dur: 0.35 },
+            { note: "Bb4", beat: 19.5, dur: 0.15 },
+            { note: "A4", beat: 20.0, dur: 0.8 },
+            { note: "F4", beat: 21.0, dur: 0.8 },
+            { note: "G4", beat: 22.0, dur: 0.8 },
+            { note: "F4", beat: 23.0, dur: 2.2 }
+        ];
+        // Harmonic Chords support
+        const chords = [
+            { notes: ["F2", "A3", "C4"], beat: 0.0, dur: 3.8 },
+            { notes: ["C2", "G3", "C4"], beat: 4.0, dur: 1.8 },
+            { notes: ["F2", "A3", "C4"], beat: 6.0, dur: 3.8 },
+            { notes: ["C2", "G3", "C4"], beat: 10.0, dur: 1.8 },
+            { notes: ["F2", "A3", "C4"], beat: 12.0, dur: 1.8 },
+            { notes: ["Bb2", "D3", "F3"], beat: 14.0, dur: 2.8 },
+            { notes: ["F2", "A3", "C4"], beat: 17.0, dur: 1.8 },
+            { notes: ["Bb2", "D3", "F3"], beat: 19.0, dur: 1.8 },
+            { notes: ["F2", "A3", "C4"], beat: 21.0, dur: 0.8 },
+            { notes: ["C2", "G3", "C4"], beat: 22.0, dur: 0.8 },
+            { notes: ["F2", "A3", "C4"], beat: 23.0, dur: 2.8 }
+        ];
+        const tempo = 86; // Relaxing slow beat tempo
+        const beatDuration = 60 / tempo;
+        const loopLengthBeats = 26;
+        const loopLengthSeconds = loopLengthBeats * beatDuration;
+        function initAudio() {
+            if (audioCtx) return;
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+        }
+        function initAmbientPads() {
+            if (!audioCtx) initAudio();
+            if (ambientOscs.length > 0) return;
+            const padNotes = [noteFreqs.F2, noteFreqs.A2, noteFreqs.C3, noteFreqs.F3];
+            padNotes.forEach(freq => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(220, audioCtx.currentTime);
+                filter.Q.setValueAtTime(1.5, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0, audioCtx.currentTime);
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                ambientOscs.push(osc);
+                ambientGains.push(gain);
+            });
+        }
+        function playChime(freq, type = 'sine', duration = 0.15) {
+            if (!audioCtx) initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration + 0.02);
+        }
+        function renderNewQuote() {
+            const quoteTarget = document.getElementById('quote-target');
+            if (!quoteTarget) return;
+            const selection = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+            quoteTarget.textContent = selection;
+            playChime(523.25, 'triangle', 0.08);
+        }
+        function playSynthNote(freq, startTime, endTime) {
+            if (!audioCtx || !freq) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            // Lead melody tone for Happy Birthday
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(0, startTime);
+            gain.gain.linearRampToValueAtTime(0.12, startTime + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, endTime);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start(startTime);
+            osc.stop(endTime);
+            
+            activeNotes.push({ osc, gain, endTime });
+        }
+        function playFeedbackTone(type) {
+            const presets = {
+                card: [523.25, 'triangle', 0.12],
+                cardAccent: [659.25, 'square', 0.1],
+                confetti: [330.00, 'sawtooth', 0.18],
+                spark: [784.00, 'triangle', 0.08],
+                shock: [196.00, 'sine', 0.2]
+            };
+            const [freq, wave, duration] = presets[type] || [440, 'sine', 0.1];
+            playChime(freq, wave, duration);
+        }
+        function burstSparkle(x, y, count = 12) {
+            for (let i = 0; i < count; i++) {
+                const p = new Particle('sparkle');
+                p.x = x;
+                p.y = y;
+                p.speedX = (Math.random() - 0.5) * 6;
+                p.speedY = (Math.random() - 0.5) * 6;
+                p.alpha = 1;
+                p.size = Math.random() * 2 + 1;
+                transientParticles.push(p);
+            }
+        }
+        function animateCardEntrance() {
+            document.querySelectorAll('.tilt-card').forEach((card, index) => {
+                setTimeout(() => card.classList.add('visible'), index * 120);
+            });
+        }
+        function initCardInteractions() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    playFeedbackTone('card');
+                    const rect = card.getBoundingClientRect();
+                    burstSparkle(rect.left + rect.width / 2, rect.top + rect.height / 3, 8);
+                });
+                card.addEventListener('click', () => {
+                    playFeedbackTone('cardAccent');
+                    triggerConfettiShower();
+                });
+            });
+        }
+        function playPadNote(freq, startTime, endTime) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+            
+            // Soft warm harmonic background pad
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, startTime);
+            
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(200, startTime);
+            filter.frequency.linearRampToValueAtTime(300, startTime + (endTime - startTime) * 0.5);
+            filter.frequency.linearRampToValueAtTime(200, endTime);
+            
+            gain.gain.setValueAtTime(0, startTime);
+            gain.gain.linearRampToValueAtTime(0.04, startTime + 0.5);
+            gain.gain.linearRampToValueAtTime(0.04, endTime - 0.3);
+            gain.gain.exponentialRampToValueAtTime(0.001, endTime);
+            
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start(startTime);
+            osc.stop(endTime);
+            
+            activeNotes.push({ osc, gain, endTime });
+        }
+        function scheduleBirthdaySequence() {
+            if (!state.ambientSoundActive) return;
+            if (!audioCtx) initAudio();
+            
+            const now = audioCtx.currentTime;
+            
+            // Remove finished notes before scheduling the next section
+            activeNotes = activeNotes.filter(n => n.endTime > now);
+            
+            // Schedule melody notes
+            melody.forEach(item => {
+                const noteStart = now + (item.beat * beatDuration);
+                const noteEnd = noteStart + (item.dur * beatDuration);
+                playSynthNote(noteFreqs[item.note], noteStart, noteEnd);
+            });
+            
+            // Schedule chord notes
+            chords.forEach(chord => {
+                const chordStart = now + (chord.beat * beatDuration);
+                const chordEnd = chordStart + (chord.dur * beatDuration);
+                chord.notes.forEach(noteName => {
+                    playPadNote(noteFreqs[noteName], chordStart, chordEnd);
+                });
+            });
+            
+            playbackTimeout = setTimeout(() => {
+                scheduleBirthdaySequence();
+            }, loopLengthSeconds * 1000);
+        }
+        function toggleAmbientPads(enable) {
+            if (!audioCtx) initAudio();
+            initAmbientPads();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const targetVolume = enable ? 0.035 : 0;
+            ambientGains.forEach(gainNode => {
+                gainNode.gain.cancelScheduledValues(audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(gainNode.gain.value || 0, audioCtx.currentTime);
+                gainNode.gain.linearRampToValueAtTime(targetVolume, audioCtx.currentTime + 1.5);
+            });
+            state.ambientSoundActive = enable;
+        }
+        function stopAllMusic() {
+            if (playbackTimeout) {
+                clearTimeout(playbackTimeout);
+                playbackTimeout = null;
+            }
+            activeNotes.forEach(item => {
+                try {
+                    item.osc.stop();
+                } catch(e) {}
+            });
+            activeNotes = [];
+        }
+        function toggleBirthdayMusic(enable) {
+            if (!audioCtx) initAudio();
+            
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const targetVolume = enable ? 0.08 / Math.max(ambientGains.length, 1) : 0;
+            const rampTime = 2.0; // Smooth 2s fade
+            stopAllMusic();
+            state.ambientSoundActive = enable;
+            
+            ambientGains.forEach((gainNode, i) => {
+                // Subtle pitch detuning simulation for warm analog sound
+                const baseFreq = ambientOscs[i].frequency.value;
+                const detuneAmount = (Math.random() - 0.5) * 1.5;
+                ambientOscs[i].frequency.setValueAtTime(baseFreq + detuneAmount, audioCtx.currentTime);
+                gainNode.gain.cancelScheduledValues(audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(gainNode.gain.value, audioCtx.currentTime);
+                gainNode.gain.linearRampToValueAtTime(targetVolume, audioCtx.currentTime + rampTime);
+            });
+            if (enable) {
+                scheduleBirthdaySequence();
+            }
+            
+            state.ambientSoundActive = enable;
+            
+            // Update Toggle Button UI
+            const soundSvg = document.getElementById('sound-svg-path');
+            if (enable) {
+                // Play active sound icon
+                soundSvg.setAttribute('d', 'M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z');
+                document.getElementById('sound-btn').style.borderColor = 'var(--red-glow)';
+            } else {
+                // Mute icon
+                soundSvg.setAttribute('d', 'M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-11 7.77H7l5-5v12l-5-5H3V11z');
+                document.getElementById('sound-btn').style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            }
+        }
+        const startBtn = document.getElementById('start-btn');
+        const introOverlay = document.getElementById('intro-overlay');
+        const appContainer = document.getElementById('app-container');
+        const quoteBtn = document.getElementById('new-quote-btn');
+
+        startBtn.addEventListener('click', () => {
+            // Initiate Web Audio Context on user input
+            initAudio();
+            toggleAmbientPads(true);
+            toggleBirthdayMusic(true);
+            
+            // Fade out intro window
+            introOverlay.classList.add('hidden');
+            
+            // Build main experience container visibility
+            setTimeout(() => {
+                appContainer.classList.add('visible');
+                animateCardEntrance();
+                // Kickstart confetti showers
+                triggerConfettiShower();
+            }, 600);
+        });
+        // App mouse coordinates updater
+        window.addEventListener('mousemove', e => {
+            state.mouse.x = e.clientX;
+            state.mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseleave', () => {
+            state.mouse.x = null;
+            state.mouse.y = null;
+        });
+        // Background transparency controller
+        const transparencyBtn = document.getElementById('transparency-btn');
+        const envBg = document.getElementById('environment-bg');
+        transparencyBtn.addEventListener('click', () => {
+            state.transparentMode = !state.transparentMode;
+            if (state.transparentMode) {
+                envBg.style.opacity = '0';
+                transparencyBtn.style.color = 'var(--red-bright)';
+                transparencyBtn.style.borderColor = 'var(--red-glow)';
+            } else {
+                envBg.style.opacity = '1';
+                transparencyBtn.style.color = 'var(--white-solid)';
+                transparencyBtn.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            }
+            playChime(329.63, 'sine', 0.15); // E4 Sound
+        });
+        // Volume Toggle button
+        const soundBtn = document.getElementById('sound-btn');
+        soundBtn.addEventListener('click', () => {
+            toggleAmbientPads(!state.ambientSoundActive);
+            toggleBirthdayMusic(!state.ambientSoundActive);
+            playChime(587.33, 'sine', 0.1); // D5 Sound
+        });
+        // Canvas element resizer
+        window.addEventListener('resize', () => {
+            state.canvasWidth = window.innerWidth;
+            state.canvasHeight = window.innerHeight;
+            canvas.width = state.canvasWidth;
+            canvas.height = state.canvasHeight;
+        });
+        // Forced Confetti Button click
+        document.getElementById('force-confetti-btn').addEventListener('click', () => {
+            playFeedbackTone('confetti');
+            triggerConfettiShower();
+        });
+        // Spark Wave Button click
+        document.getElementById('spark-wave-btn').addEventListener('click', (e) => {
+            const rx = Math.random() * state.canvasWidth;
+            const ry = Math.random() * (state.canvasHeight * 0.7);
+            playFeedbackTone('shock');
+            triggerShockwave(rx, ry);
+        });
+        // Sparkle sound chime links
+        quoteBtn.addEventListener('click', () => {
+            renderNewQuote();
+            playFeedbackTone('spark');
+        });
+        initCardInteractions();
+        // ------------------ Mini-game: Spark Catcher ------------------
+        const gameState = {
+            running: false,
+            score: 0,
+            timeLeft: 30,
+            timerId: null,
+            spawnId: null,
+            spawnRate: 900 // ms initial spawn rate
+        };
+
+        function updateGameDisplay() {
+            document.getElementById('game-score').textContent = `Score: ${gameState.score}`;
+            document.getElementById('game-timer').textContent = `Time: ${gameState.timeLeft}s`;
+        }
+
+        function spawnSpark() {
+            if (!gameState.running) return;
+            const arena = document.getElementById('game-arena');
+            const w = arena.clientWidth;
+            const h = arena.clientHeight;
+            const el = document.createElement('div');
+            el.className = 'spark-target';
+            const size = Math.floor(Math.random() * 22) + 16;
+            const x = Math.random() * (w - size);
+            const y = Math.random() * (h - size);
+            Object.assign(el.style, {
+                position: 'absolute',
+                left: `${x}px`,
+                top: `${y}px`,
+                width: `${size}px`,
+                height: `${size}px`,
+                borderRadius: '50%',
+                background: 'radial-gradient(circle at 35% 30%, #fff8, rgba(255,160,160,0.9) 30%, rgba(255,30,70,0.9) 60%)',
+                boxShadow: '0 0 18px rgba(255,30,70,0.9), 0 0 40px rgba(255,160,160,0.08) inset',
+                cursor: 'pointer',
+                transition: 'transform 0.15s ease, opacity 0.4s ease',
+                opacity: '1'
+            });
+            el.addEventListener('click', (ev) => {
+                if (!gameState.running) return;
+                gameState.score += Math.max(1, Math.floor(30 / (size / 6)));
+                updateGameDisplay();
+                playFeedbackTone('spark');
+                // spawn visual sparkle on canvas
+                const rect = arena.getBoundingClientRect();
+                const cx = rect.left + x + size / 2;
+                const cy = rect.top + y + size / 2;
+                burstSparkle(cx, cy, 10);
+                el.remove();
+                // small chance for confetti burst on multiples
+                if (gameState.score % 10 === 0) triggerConfettiShower();
+            });
+            arena.appendChild(el);
+            // auto-fade & remove after timeout
+            setTimeout(() => {
+                if (!el.parentNode) return;
+                el.style.opacity = '0';
+                el.style.transform = 'scale(0.6)';
+                setTimeout(() => { try { el.remove(); } catch(e){} }, 500);
+            }, 1400 + Math.random() * 1200);
+        }
+
+        function startGame() {
+            if (gameState.running) return;
+            gameState.running = true;
+            gameState.score = 0;
+            gameState.timeLeft = 30;
+            gameState.spawnRate = 900;
+            updateGameDisplay();
+            playFeedbackTone('cardAccent');
+            // spawn loop
+            gameState.spawnId = setInterval(() => {
+                spawnSpark();
+                // slowly ramp difficulty
+                if (gameState.spawnRate > 260) {
+                    gameState.spawnRate = Math.max(260, gameState.spawnRate - 12);
+                    clearInterval(gameState.spawnId);
+                    gameState.spawnId = setInterval(spawnSpark, gameState.spawnRate);
+                }
+            }, gameState.spawnRate);
+            // timer
+            gameState.timerId = setInterval(() => {
+                gameState.timeLeft -= 1;
+                updateGameDisplay();
+                if (gameState.timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function endGame() {
+            gameState.running = false;
+            clearInterval(gameState.timerId);
+            clearInterval(gameState.spawnId);
+            gameState.timerId = null; gameState.spawnId = null;
+            document.querySelectorAll('#game-arena .spark-target').forEach(n => n.remove());
+            playFeedbackTone('confetti');
+            triggerConfettiShower();
+            // show final score briefly
+            const btn = document.getElementById('game-start-btn');
+            btn.textContent = 'Play Again';
+            setTimeout(() => { btn.textContent = 'Start Game'; }, 1400);
+        }
+
+        document.getElementById('game-start-btn').addEventListener('click', () => {
+            startGame();
+        });
+        // ----------------------------------------------------------------
+        /* ---------------------------------------------------- */
+        /* INITS                                                */
+        /* ---------------------------------------------------- */
+        canvas.width = state.canvasWidth;
+        canvas.height = state.canvasHeight;
+        initParticles();
+        animate();
+        renderNewQuote();
+    </script>
+</body>
+
+</html>
